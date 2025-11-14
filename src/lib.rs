@@ -9,6 +9,18 @@ macro_rules! svec{
         v.push($element);
         v
     }};
+    // element, count syntax
+    ($element:expr; $count:expr) => {{
+        let mut vs = Vec::new();
+        vs.resize($count, $element);
+        vs
+    }};
+    //multiple elements
+    ($($element:expr),+)=> {{
+        let mut vs = Vec::new();
+        $(vs.push($element);)+
+        vs
+    }};
 }
 
 #[test]
@@ -25,3 +37,17 @@ fn test_single(){
     assert_eq!(v[0], 13);
 }
 
+#[test]
+fn test_element_count(){
+    let v: Vec<u32> = svec![4; 9];
+    assert_eq!(v.len(), 9);
+    assert_eq!(v[0], 4);
+    assert_eq!(v[1], 4);
+}
+
+#[test]
+fn test_multiple_element(){
+    let v: Vec<u32> = svec![13, 42, 37];
+    assert_eq!(v.len(), 3);
+    assert_eq!(v[0], 13);
+}
