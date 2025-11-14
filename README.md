@@ -1,0 +1,1 @@
+## Implementation of `vec!` macro for learning purposes
